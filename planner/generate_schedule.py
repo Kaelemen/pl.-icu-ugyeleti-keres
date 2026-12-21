@@ -244,6 +244,9 @@ for name, p in kivansagok.items():
         prefs[(name, first_day + datetime.timedelta(days=d - 1))] = "Nem szeretne"
     for d in p["szeret"]:
         prefs[(name, first_day + datetime.timedelta(days=d - 1))] = "Szeretne"
+    # a szabadság mindig erősebb, mint a "nem szeretne"/"szeretne" jelölés ugyanarra a napra
+    for d in p["szabadsag"]:
+        prefs[(name, first_day + datetime.timedelta(days=d - 1))] = "Szabadság"
 
 def is_szabadsag(name, day_date):
     return prefs.get((name, day_date)) == "Szabadság"
